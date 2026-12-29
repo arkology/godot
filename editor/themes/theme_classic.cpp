@@ -1029,6 +1029,30 @@ void ThemeClassic::populate_standard_styles(const Ref<EditorTheme> &p_theme, Edi
 
 		p_theme->set_constant("outline_size", "FoldableContainer", 0);
 		p_theme->set_constant("h_separation", "FoldableContainer", p_config.separation_margin);
+
+		// FoldableContainerInspectorSection.
+		// A theme type variation of FoldableContainer that mimics the style of the Inspector sections.
+		p_theme->set_type_variation("FoldableContainerInspectorSection", "FoldableContainer");
+
+		Color inspector_section_color = p_config.font_color.lerp(Color(0.5, 0.5, 0.5), 0.35);
+		p_theme->set_color(SceneStringName(font_color), "FoldableContainerInspectorSection", inspector_section_color);
+		p_theme->set_color("hover_font_color", "FoldableContainerInspectorSection", p_config.mono_color * Color(1, 1, 1, 0.925));
+		p_theme->set_color("collapsed_font_color", "FoldableContainerInspectorSection", inspector_section_color);
+
+		p_theme->set_font(SceneStringName(font), "FoldableContainerInspectorSection", p_theme->get_font(SNAME("bold"), EditorStringName(EditorFonts)));
+		p_theme->set_font_size(SceneStringName(font_size), "FoldableContainerInspectorSection", p_theme->get_font_size(SNAME("bold_size"), EditorStringName(EditorFonts)));
+
+		Color inspector_header_color = p_config.dark_color_1.lerp(p_config.mono_color, 0.06);
+		inspector_header_color.a *= 0.4;
+		Ref<StyleBoxFlat> inspector_title = EditorThemeManager::make_flat_stylebox(inspector_header_color, 2.0, 2.0, 2.0, 2.0);
+		Ref<StyleBoxFlat> inspector_title_hover = EditorThemeManager::make_flat_stylebox(inspector_header_color.lightened(0.2), 2.0, 2.0, 2.0, 2.0);
+		p_theme->set_stylebox("title_panel", "FoldableContainerInspectorSection", inspector_title);
+		p_theme->set_stylebox("title_hover_panel", "FoldableContainerInspectorSection", inspector_title_hover);
+		p_theme->set_stylebox("title_collapsed_panel", "FoldableContainerInspectorSection", inspector_title);
+		p_theme->set_stylebox("title_collapsed_hover_panel", "FoldableContainerInspectorSection", inspector_title_hover);
+		p_theme->set_stylebox(SceneStringName(panel), "FoldableContainerInspectorSection", EditorThemeManager::make_empty_stylebox(0, 0, 0, 0));
+
+		p_theme->set_constant("h_separation", "FoldableContainerInspectorSection", EDSCALE_RND(2.0));
 	}
 
 	// Window and dialogs.

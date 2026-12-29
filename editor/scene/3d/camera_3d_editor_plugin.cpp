@@ -113,6 +113,7 @@ Camera3DPreview::Camera3DPreview(Camera3D *p_camera) {
 	FoldableContainer *folder = memnew(FoldableContainer);
 	folder->set_title(TTRC("Camera Preview"));
 	folder->set_title_text_overrun_behavior(TextServer::OVERRUN_TRIM_ELLIPSIS);
+	folder->set_theme_type_variation("FoldableContainerInspectorSection");
 	folder->set_folded(camera_preview_folded);
 	folder->connect("folding_changed", callable_mp(this, &Camera3DPreview::_toggle_folding));
 	add_child(folder);
